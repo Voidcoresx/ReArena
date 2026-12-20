@@ -1,0 +1,87 @@
+{
+  "name": "basel-jawash-chaser",
+  "productName": "Basel Jawash Chaser",
+  "version": "1.3.1",
+  "description": "Sequence editor for the Chaser Resolume plugins — Basel Jawash edition",
+  "main": "main.js",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "author": "Basel Jawash",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "site.baseljawash.chaser.editor",
+    "productName": "Basel Jawash Chaser",
+    "copyright": "Copyright © 2026 Basel Jawash. Based on STLT-CHASER by STILLET, GPL-3.0.",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "plugins.js",
+      "index.html",
+      "styles.css",
+      "src/**/*",
+      "dev/mock-host.js",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../plugin/dist",
+        "to": "plugins"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "../THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Basel-Jawash-Chaser-${version}-Windows-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "../LICENSE",
+      "createDesktopShortcut": true,
+      "shortcutName": "Basel Jawash Chaser"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.video",
+      "x64ArchFiles": "Contents/Resources/plugins/**/*",
+      "identity": null,
+      "artifactName": "Basel-Jawash-Chaser-${version}-macOS.${ext}"
+    }
+  },
+  "homepage": "https://baseljawash.site"
+}
